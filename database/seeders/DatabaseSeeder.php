@@ -20,26 +20,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $adminRole = Role::create([
-            'slug' => 'admin',
-            'name' => 'Администратор',
-            'permissions' => [],
-            'is_active' => true,
-        ]);
+        $adminRole = Role::updateOrCreate(
+            ['slug' => 'admin'],
+            ['name' => 'Администратор', 'permissions' => [], 'is_active' => true]
+        );
 
-        $managerRole = Role::create([
-            'slug' => 'manager',
-            'name' => 'Менеджер',
-            'permissions' => [],
-            'is_active' => true,
-        ]);
+        $managerRole = Role::updateOrCreate(
+            ['slug' => 'manager'],
+            ['name' => 'Менеджер', 'permissions' => [], 'is_active' => true]
+        );
 
-        $userRole = Role::create([
-            'slug' => 'user',
-            'name' => 'Пользователь',
-            'permissions' => [],
-            'is_active' => true,
-        ]);
+        $userRole = Role::updateOrCreate(
+            ['slug' => 'user'],
+            ['name' => 'Пользователь', 'permissions' => [], 'is_active' => true]
+        );
 
         $admin = User::factory()->count(1)->create([
             'email' => 'admin@example.com',

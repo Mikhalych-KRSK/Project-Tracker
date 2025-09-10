@@ -46,7 +46,7 @@ services:
         container_name: laravel_queue_tracker
         volumes:
             - ./:/var/www/html
-        command: php artisan queue:work
+        command: wait-for-postgres.sh db 5432 php artisan queue:work
         depends_on:
             - db
         networks:

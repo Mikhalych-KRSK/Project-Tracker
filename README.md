@@ -1,6 +1,6 @@
 # Project Tracker
 
-Система управления проектами и задачами с ролями пользователей (admin, manager, user), аутентификацией, авторизацией.
+Система управления проектами и задачами с ролями пользователей (admin, manager, user), аутентификацией, авторизацией, rate limiting.
 
 ---
 
@@ -21,7 +21,7 @@
 
 #### 1. Клонирование репозитория
 ```bash 
-git clone https://github.com
+git clone https://github.com/Mikhalych-KRSK/Project-Tracker.git
 cd project_tracker
 ```
 
@@ -85,6 +85,11 @@ docker-compose exec app php artisan migrate --seed
 #### 7. Проверка логов очереди
 ```bash 
 docker-compose logs -f queue
+```
+
+Если есть проблемы с запуском очереди:
+```bash 
+docker-compose up -d queue
 ```
 
 #### 8. Доступ к проекту
@@ -205,7 +210,9 @@ Authorization: Bearer *TOKEN*
 Authorization: Bearer *TOKEN*
 ```
 #### Ответ
-Отсутствует (HTTP 204)
+```
+HTTP 204 No Content
+```
 
 - ### `GET /api/v1/users`
 ### Получение списка пользователей (только для ролей `admin` и `manager`)
@@ -331,7 +338,9 @@ Authorization: Bearer *TOKEN*
 }
 ```
 #### Ответ
-Отсутствует (HTTP 204)
+```
+HTTP 204 No Content
+```
 
 - ### `GET /api/v1/projects`
 ### Получение списка проектов
@@ -542,7 +551,9 @@ Authorization: Bearer *TOKEN*
 }
 ```
 #### Ответ
-Отсутствует
+```
+HTTP 204 No Content
+```
 
 - ### `DELETE /api/v1/projects/{id}`
 ### Удаление проекта
@@ -555,7 +566,9 @@ Authorization: Bearer *TOKEN*
 {id} (int)
 ```
 #### Ответ
-Отсутствует
+```
+HTTP 204 No Content
+```
 
 - ### `GET /api/v1/tasks`
 ### Получение списка задач
@@ -818,7 +831,9 @@ Authorization: Bearer *TOKEN*
 }
 ```
 #### Ответ
-Отсутствует
+```
+HTTP 204 No Content
+```
 
 - ## `DELETE /api/v1/tasks/{id}`
 ### Удаление задачи
@@ -831,7 +846,9 @@ Authorization: Bearer *TOKEN*
 {id} (int)
 ```
 #### Ответ
-Отсутствует
+```
+HTTP 204 No Content
+```
 
 - ### `GET /api/v1/statistics`
 ### Получение статистики
