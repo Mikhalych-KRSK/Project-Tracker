@@ -1,0 +1,8 @@
+{
+    "exclude": [
+        "vendor",
+        "node_modules",
+        "storage"
+    ],
+    "style": "default"
+}

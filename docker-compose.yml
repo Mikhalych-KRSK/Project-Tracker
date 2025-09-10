@@ -1,0 +1,59 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        container_name: laravel_app_tracker
+        volumes:
+            - ./:/var/www/html
+        depends_on:
+            - db
+        networks:
+            - laravel
+
+    web:
+        image: nginx:stable-alpine
+        container_name: laravel_web_tracker
+        ports:
+            - "8000:80"
+        volumes:
+            - ./:/var/www/html
+            - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+        depends_on:
+            - app
+        networks:
+            - laravel
+
+    db:
+        image: postgres:15
+        container_name: laravel_db_tracker
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: project_tracker
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: password
+        ports:
+            - "5432:5432"
+        volumes:
+            - pgdata:/var/lib/postgresql/data
+        networks:
+            - laravel
+
+    queue:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        container_name: laravel_queue_tracker
+        volumes:
+            - ./:/var/www/html
+        command: php artisan queue:work
+        depends_on:
+            - db
+        networks:
+            - laravel
+
+networks:
+    laravel:
+
+volumes:
+    pgdata:
